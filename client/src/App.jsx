@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:4000";
+import { useEffect, useMemo, useRef, useState } from "react";
+const API =
+  import.meta.env.VITE_API_URL ||
+  "https://aura-voice-agent-3n64.onrender.com";
 const BOLNA_AGENT_ID =
   import.meta.env.VITE_BOLNA_AGENT_ID || "226dcc5c-8b0b-4ce5-8082-575fd51a12cd";
 const BOLNA_STUDIO_URL = `https://platform.bolna.ai/agent/${BOLNA_AGENT_ID}`;
@@ -676,73 +678,96 @@ export default function App() {
           ))}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 18 }}>
+        <div className="aria-grid">
           <section>
             <div style={panel}>
-              <h2 style={{ marginTop: 0 }}>Live Call (Browser Fallback)</h2>
-              <div style={{ textAlign: "center", padding: 18 }}>
-                <div
-                  style={{
-                    width: 92,
-                    height: 92,
-                    borderRadius: "50%",
-                    background: status === "Speaking" ? "#1e9e63" : "#dff0e6",
-                    color: status === "Speaking" ? "#ffffff" : "#0f2e21",
-                    display: "grid",
-                    placeItems: "center",
-                    margin: "auto",
-                    fontSize: 34,
-                    fontWeight: 700
-                  }}
-                >
-                  {status === "Speaking" ? "♫" : "A"}
-                </div>
-                <h3 style={{ margin: "12px 0 4px" }}>Aria</h3>
-                <p style={{ margin: 0, color: "#4d6b5c" }}>{status}</p>
-              </div>
+            <h2 style={{ marginTop: 0 }}>
+  Live AI Voice Assistant
+</h2>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                <button
-                  style={{ ...button, background: "#166534", color: "#ffffff", borderColor: "#166534" }}
-                  onClick={startCall}
-                  disabled={status !== "Idle"}
-                >
-                  Start Call
-                </button>
-                <button style={button} onClick={speakNow} disabled={status === "Idle" || status === "Thinking"}>
-                  Speak Now
-                </button>
-                <button
-                  style={{ ...button, color: "#991b1b", borderColor: "#fca5a5" }}
-                  onClick={endCall}
-                  disabled={status === "Idle"}
-                >
-                  End Call
-                </button>
-              </div>
+<div
+  style={{
+    textAlign: "center",
+    padding: "30px 12px"
+  }}
+>
+  <div
+    style={{
+      width: 100,
+      height: 100,
+      borderRadius: "50%",
+      background: "#dff0e6",
+      color: "#166534",
+      display: "grid",
+      placeItems: "center",
+      margin: "0 auto 18px",
+      fontSize: 40,
+      fontWeight: 700,
+      boxShadow: "0 0 0 10px #f0f8f3"
+    }}
+  >
+    A
+  </div>
 
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  if (!textInput.trim()) return;
-                  handleUserMessage(textInput);
-                  setTextInput("");
-                }}
-                style={{ display: "flex", gap: 8, marginTop: 18 }}
-              >
-                <input
-                  style={{ ...field, margin: 0 }}
-                  value={textInput}
-                  onChange={(event) => setTextInput(event.target.value)}
-                  placeholder="Test: Cancel ORD-103"
-                  disabled={status === "Idle"}
-                />
-                <button style={button} type="submit" disabled={status === "Idle" || status === "Thinking"}>
-                  Send
-                </button>
-              </form>
+  <h2 style={{ margin: "12px 0 6px" }}>
+    Meet Aria
+  </h2>
+
+  <p style={{ color: "#4d6b5c" }}>
+    Your personal Aura Skincare assistant
+  </p>
+
+  <span
+    style={{
+      display: "inline-block",
+      padding: "6px 14px",
+      borderRadius: 999,
+      background: "#dcfce7",
+      color: "#166534",
+      fontSize: 13,
+      fontWeight: 600,
+      margin: "12px 0"
+    }}
+  >
+    ● Bolna AI Voice
+  </span>
+
+  <div
+    style={{
+      background: "#0f2e21",
+      color: "#ffffff",
+      padding: 20,
+      borderRadius: 14,
+      marginTop: 16
+    }}
+  >
+    <h3 style={{ margin: "0 0 8px" }}>
+      Ready to talk?
+    </h3>
+
+    <p style={{ margin: 0 }}>
+      Click the Talk to Bolna voice widget
+      at the bottom-right corner to start
+      your conversation with Aria.
+    </p>
+
+    <div style={{ fontSize: 30, marginTop: 10 }}>
+      ↘
+    </div>
+  </div>
+
+  <p
+    style={{
+      fontSize: 13,
+      color: "#4d6b5c",
+      marginTop: 18
+    }}
+  >
+    Natural voice • Hindi & English • Live order support
+  </p>
+</div>
             </div>
-
+            
             {handoffCard && (
               <div style={{ ...panel, background: "#fffbeb", borderColor: "#f59e0b" }}>
                 <h3 style={{ marginTop: 0, color: "#92400e" }}>Simulated Human Handoff</h3>
@@ -754,36 +779,68 @@ export default function App() {
             )}
 
             <div style={panel}>
-              <h3 style={{ marginTop: 0 }}>Live Transcript</h3>
-              <div style={{ maxHeight: 420, overflowY: "auto" }}>
-                {transcript.length === 0 && <p style={{ color: "#4d6b5c" }}>Start a call to begin.</p>}
-                {transcript.map((line, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      background: line.speaker === "Aria" ? "#e6f4ec" : "#f1f5f9",
-                      border: "1px solid #d7e5dc",
-                      padding: 12,
-                      borderRadius: 12,
-                      marginBottom: 10,
-                      marginLeft: line.speaker === "Customer" ? 32 : 0
-                    }}
-                  >
-                    <strong>{line.speaker}</strong>
-                    <small style={{ marginLeft: 8, color: "#4d6b5c" }}>{line.time}</small>
-                    <p style={{ margin: "6px 0" }}>{line.text}</p>
-                    {line.latencyMs !== null && (
-                      <small style={{ color: "#4d6b5c" }}>Backend latency: {line.latencyMs} ms</small>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <h3 style={{ marginTop: 0 }}>
+  What can Aria help you with?
+</h3>
+
+{[
+  ["📦", "Track your order"],
+  ["✓", "Verify order details"],
+  ["↩", "Cancel eligible orders"],
+  ["🛍", "Returns and shipping policies"],
+  ["🎧", "Escalate to human support"]
+].map(([icon, label]) => (
+  <div
+    key={label}
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: 12,
+      padding: "12px 8px",
+      borderBottom: "1px solid #e1e9e3"
+    }}
+  >
+    <span>{icon}</span>
+    <strong style={{ fontSize: 14 }}>
+      {label}
+    </strong>
+  </div>
+))}
+
+<p style={{ color: "#4d6b5c", fontSize: 13 }}>
+  Completed Bolna calls can be reviewed
+  through Bolna Call History.
+</p>
             </div>
           </section>
 
           <section>
             <div style={panel}>
-              <h2 style={{ marginTop: 0 }}>Voice Control Panel</h2>
+              <h2 style={{ marginTop: 0 }}>
+  Backup Voice Configuration
+</h2>
+
+<p style={{ fontSize: 13, color: "#4d6b5c" }}>
+  These settings are retained for the browser
+  fallback only. Live Bolna voice settings
+  are managed in Bolna Studio.
+</p>
+
+<a
+  href={BOLNA_STUDIO_URL}
+  target="_blank"
+  rel="noreferrer"
+  style={{
+    ...button,
+    display: "inline-block",
+    textDecoration: "none",
+    background: "#166534",
+    color: "#ffffff",
+    marginBottom: 16
+  }}
+>
+  Configure Live Bolna Agent
+</a>
               <label>Speed — {settings.speed.toFixed(1)}x</label>
               <input
                 style={{ width: "100%", margin: "10px 0 14px" }}
@@ -808,22 +865,6 @@ export default function App() {
                 <option>Aria-Clear</option>
               </select>
 
-              <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
-                <button
-                  style={button}
-                  disabled={status !== "Idle"}
-                  onClick={() => speak("Namaste! Main Aria hoon. Aaj main aapki kaise help kar sakti hoon?", "Aria-Warm")}
-                >
-                  Preview Warm
-                </button>
-                <button
-                  style={button}
-                  disabled={status !== "Idle"}
-                  onClick={() => speak("Hello! I'm Aria. How can I help you today?", "Aria-Clear")}
-                >
-                  Preview Clear
-                </button>
-              </div>
 
               <small style={{ color: "#4d6b5c", display: "block", marginBottom: 12 }}>
                 Browser voices available: {voices.length}
@@ -955,6 +996,7 @@ export default function App() {
         <footer style={{ textAlign: "center", color: "#4d6b5c" }}>
           <small>Aria • Aura Skincare • Datastraw AI + Tech Intern Assessment</small>
         </footer>
+  
       </main>
     </div>
   );
