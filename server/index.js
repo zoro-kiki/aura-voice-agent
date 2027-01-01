@@ -158,13 +158,33 @@ function normalize(text) {
     .trim();
 }
 
-app.get("/", (_req, res) => {
-  res.json({
-    ok: true,
-    service: "aura-voice-agent-server"
-  });
-});
+app.get("/api/bolna/executions", async (_req, res) => {
+  const apiKey = process.env.BOLNA_API_KEY;
+  const agentId = process.env.BOLNA_AGENT_ID || "226dcc5c-8b0b-4ce5-8082-575fd51a12cd";
 
+  if (!apiKey) {
+    return res.json({
+      configured: false,
+      executions: [],
+      message: "Set BOLNA_API_KEY in server/.env to fetch Bolna executions."
+    });
+  }
+
+  try {
+    const response = await fetch(`https://api.bolna.ai/v2/agent/${agentId}/executions`, {
+      headers: { Authorization: `Bearer ${apiKey}` }
+    });
+    const data = await response.json();
+    const list = Array.isArray(data) ? data : data?.executions || data?.data || [];
+    return res.json({ configured: true, executions: list });
+  } catch (err) {
+    return res.status(502).json({
+      configured: true,
+      executions: [],
+      message: err.message || "Failed to fetch Bolna executions."
+    });
+  }
+});
 app.get("/api/orders", (_req, res) => {
   res.json(orders);
 });
